@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Image Cube (Rotate on Mouse Move)</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      perspective: 1000px;
+      overflow: hidden;
+    }
+
+    .cube {
+      position: relative;
+      width: 200px;
+      height: 200px;
+      transform-style: preserve-3d;
+      transition: transform 0.2s ease-out;
+    }
+
+    .face {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border: 2px solid #00ffff;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Faces */
+    .front  { transform: translateZ(100px); background-image: url('https://picsum.photos/id/1015/400/400'); }
+    .back   { transform: rotateY(180deg) translateZ(100px); background-image: url('https://picsum.photos/id/1025/400/400'); }
+    .right  { transform: rotateY(90deg) translateZ(100px); background-image: url('https://picsum.photos/id/1035/400/400'); }
+    .left   { transform: rotateY(-90deg) translateZ(100px); background-image: url('https://picsum.photos/id/1045/400/400'); }
+    .top    { transform: rotateX(90deg) translateZ(100px); background-image: url('https://picsum.photos/id/1055/400/400'); }
+    .bottom { transform: rotateX(-90deg) translateZ(100px); background-image: url('https://picsum.photos/id/1065/400/400'); }
+
+    h2 {
+      position: fixed;
+      top: 20px;
+      color: #fff;
+      font-family: sans-serif;
+      width: 100%;
+      text-align: center;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+  <h2>Move Your Mouse to Rotate the 3D Image Cube</h2>
+  <div class="cube" id="cube">
+    <div class="face front"></div>
+    <div class="face back"></div>
+    <div class="face right"></div>
+    <div class="face left"></div>
+    <div class="face top"></div>
+    <div class="face bottom"></div>
+  </div>
+
+  <script>
+    const cube = document.getElementById("cube");
+    const body = document.body;
+
+    body.addEventListener("mousemove", (e) => {
+      // Normalize mouse position between -1 and 1
+      const x = (e.clientX / window.innerWidth - 0.5) * 2;
+      const y = (e.clientY / window.innerHeight - 0.5) * 2;
+
+      // Apply rotation
+      const rotateX = y * -80;  // Invert Y for natural tilt
+      const rotateY = x * 30;
+      cube.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+    });
+  </script>
+</body>
+</html>
